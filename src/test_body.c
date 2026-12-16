@@ -35,4 +35,4 @@ int main(){
     return 0;
 }
 
-//gcc test_body.c -o test_body -Wall -Wextra -lm -g
+//gcc test_body.c  -o test_body  -Wall -Wextra -lm -fsanitize=address,undefined -g

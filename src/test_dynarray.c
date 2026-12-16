@@ -88,4 +88,4 @@ int main(){
     return 0;
 }
 
-//gcc test_dynarray.c -o test_dynarray -Wall -Wextra -lm
+//gcc test_dynarray.c -o test_dynarray -Wall -Wextra -lm -fsanitize=address,undefined -g

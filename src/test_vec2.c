@@ -30,4 +30,4 @@ int main(){
     return 0;
 }
 
-//gcc test.c -o test -Wall -Wextra -lm
+//gcc test_vec2.c  -o test_vec2  -Wall -Wextra -lm -fsanitize=address,undefined -g
