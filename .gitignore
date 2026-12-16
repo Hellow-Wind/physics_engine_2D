@@ -1,0 +1,30 @@
+# ---- 编译产物 ----
+*.o
+*.a
+*.so
+*.out
+*.exe
+a.out
+
+# ---- 测试可执行文件（保留 .c 源码）----
+test_*
+!test_*.c
+
+# ---- 编辑器 ----
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ---- core dump（只匹配根目录，不碰 src/core/）----
+/core
+/core.*
+
+# ---- 系统 ----
+.DS_Store
+Thumbs.db
+
+# ---- 参考代码（如放项目内）----
+refs/
+third_party/
