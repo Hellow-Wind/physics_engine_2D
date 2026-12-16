@@ -1,5 +1,5 @@
 #include <stdio.h>
-#include "physics/body.h"
+#include "src/physics/body.h"
 
 int main(){
     RigidBody b = {0};

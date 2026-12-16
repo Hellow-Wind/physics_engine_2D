@@ -1,5 +1,5 @@
 #include <stdio.h>
-#include "core/vec2_array.h"
+#include "src/core/vec2_array.h"
 
 int main(){
     Vec2Array *a = vec2arr_create();
@@ -16,4 +16,4 @@ int main(){
     return 0;
 }
 
-//gcc test_array.c -o test_array -Wall -Wextra -lm
+//gcc test_array.c -o test_array -Wall -Wextra -lm -fsanitize=address,undefined -g

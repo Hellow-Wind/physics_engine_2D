@@ -1,6 +1,6 @@
 #include <stdio.h>
-#include "core/array.h"
-#include "core/vec2.h"
+#include "src/core/array.h"
+#include "src/core/vec2.h"
 
 static void test_push(){
     printf("=== test_push ===\n");
