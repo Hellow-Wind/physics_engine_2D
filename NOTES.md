@@ -44,3 +44,17 @@
 - 踩坑: Windows MinGW 缺 libasan/libubsan（sanitizer 不可用）
 - 阶段一完成: vec2.h + array.h + body.h
 - 下一步: OpenGL 最小流程（画三角形→画刚体），环境待定 Windows 还是 WSL
+
+
+## 2026-12-17 OpenGL 环境 + 画三角形
+
+- Ubuntu 22.04: apt install libglfw3-dev libgl1-mesa-dev
+- glad2 (pip) 生成: glad --api gl:core=3.3 --out-path third_party/glad c
+  → 生成 glad/gl.h（不是 glad.h）、src/gl.c（不是 glad.c），include <glad/gl.h>
+- 开窗口骨架: glfwInit → WindowHint(3.3 Core) → CreateWindow →
+  MakeContextCurrent → gladLoadGL → while { glClear; 画; SwapBuffers; PollEvents }
+- 漏 MakeContextCurrent + gladLoadGL → glClearColor 段错误（函数指针 NULL）
+- 画三角形: shader(vertex+fragment) → compile+link → VBO(glBufferData) →
+  VAO(glVertexAttribPointer) → glDrawArrays(GL_TRIANGLES, 0, 3)
+- VS Code 需在 c_cpp_properties.json includePath 加 third_party/glad/include + src
+- 下一步: 用 OpenGL 画刚体（矩形/圆），把 Vec2 坐标喂进去
