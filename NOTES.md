@@ -65,3 +65,24 @@
 [ cosθ  -sinθ ] [ x ]
 [ sinθ   cosθ ] [ y ]
 ```
+
+## 2026-12-18 阶段一完成：OpenGL 渲染接通
+
+- Ubuntu 环境: libglfw3-dev + libgl1-mesa-dev + glad2（pip 生成 gl.h/gl.c）
+- OpenGL 骨架: glfwInit → WindowHint(3.3 Core) → CreateWindow →
+  MakeContextCurrent → gladLoadGL → while{ 清屏; 画; SwapBuffers; PollEvents }
+- 踩坑: 漏 MakeContextCurrent + gladLoadGL → glClearColor 段错误（函数指针 NULL）
+- 踩坑: glad2 生成的是 glad/gl.h 和 src/gl.c（不是 glad.h/glad.c），include 写 <glad/gl.h>
+- 画三角形: shader(vertex+fragment) → compile+link → VBO(glBufferData) →
+  VAO(glVertexAttribPointer) → glDrawArrays(GL_TRIANGLES, 0, 3)
+- 新增 vec2_rotate(v, angle): (x·cos - y·sin, x·sin + y·cos)，绕原点逆时针
+- RigidBody 加 width/height 字段（1x1 方块）
+- 建 src/render/renderer.h/.c：
+  renderer_init(编译shader+建VAO/VBO) / renderer_begin(清屏) /
+  renderer_draw_body(刚体→4角→6顶点→glBufferData→glDrawArrays) / renderer_shutdown
+- main.c 只剩: 窗口 + 循环 + 建刚体 + 调 renderer
+- 编译: gcc src/main.c src/render/renderer.c third_party/glad/src/gl.c
+        -Ithird_party/glad/include -lglfw -lGL -lm
+- 结果: 橙色旋转方块（angle=0.3）显示出来 → 物理 + 渲染接通
+- 阶段一全齐: vec2 + array + body + renderer
+- 下一步: 阶段二 —— 积分（v += a·dt, x += v·dt）让方块动起来

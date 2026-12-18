@@ -20,6 +20,8 @@ typedef struct{
 
     float linearDamping,angularDamping;
     int type; // 0[static], 1[dynamic]
+
+    float width,height;
 }RigidBody;
 
 //set
