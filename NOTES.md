@@ -18,7 +18,7 @@
 - 明天：RigidBody（physics/body.h）
 
 ## 2026-12-16 开始写物理刚体模块
-```
+```text
 线 <-> 旋转 对照：
   位置 x     <-> 角度 θ
   速度 v     <-> 角速度 ω
@@ -58,3 +58,10 @@
   VAO(glVertexAttribPointer) → glDrawArrays(GL_TRIANGLES, 0, 3)
 - VS Code 需在 c_cpp_properties.json includePath 加 third_party/glad/include + src
 - 下一步: 用 OpenGL 画刚体（矩形/圆），把 Vec2 坐标喂进去
+
+## 2026-12-18 Vec添加rotate()
+
+```text
+[ cosθ  -sinθ ] [ x ]
+[ sinθ   cosθ ] [ y ]
+```

@@ -55,5 +55,12 @@ static inline Vec2 vec2_perp(Vec2 a){
     return vec2(-a.y,a.x);
 }
 
+//旋转(逆时针)
+static inline Vec2 vec2_rotate(Vec2 v,float angle){
+    float c = cosf(angle);
+    float s = sinf(angle);
+    return vec2(v.x*c-v.y*s,v.x*s+v.y*c);
+}
+
 
 #endif
