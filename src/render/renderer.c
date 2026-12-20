@@ -1,6 +1,7 @@
 #include "renderer.h"
 #include <glad/gl.h>
 #include <stdio.h>
+#include <memory.h>
 
 static GLuint shader_program;
 static GLuint vao;              // 顶点数组对象
@@ -10,6 +11,7 @@ static GLuint vbo;              // 顶点缓冲对象
 static const char *vertex_src =
     "#version 330 core\n"
     "layout(location = 0) in vec3 aPos;\n"
+    //"uniform mat4 uProjection;\n"
     "void main() {\n"
     "    gl_Position = vec4(aPos, 1.0);\n"
     "}\n";
@@ -21,6 +23,11 @@ static const char *fragment_src =
     "void main() {\n"
     "    FragColor = vec4(1.0, 0.5, 0.2, 1.0);\n"
     "}\n";
+
+/*
+static GLuint proj_loc; // 投影矩阵 uniform 位置
+static float proj[16];  // 投影矩阵（列主序）
+*/
 
 //编译shader辅助函数
 static GLuint compile_shader(GLenum type,const char *src){
@@ -46,6 +53,7 @@ int renderer_init(){
     glAttachShader(shader_program, vertex_shader);
     glAttachShader(shader_program, fragment_shader);
     glLinkProgram(shader_program);
+    //proj_loc = glGetUniformLocation(proj,"uProjection");
     glDeleteShader(vertex_shader);
     glDeleteShader(fragment_shader);
 
@@ -109,3 +117,19 @@ void renderer_draw_body(const RigidBody *b){
 void renderer_end(void){
     // 交换缓冲区由外部 GLFW 处理
 }
+
+/*
+void renderer_set_view(float view_w, float view_h) {
+    float sx = 2.0f / view_w;
+    float sy = 2.0f / view_h;
+    float m[16] = {
+        sx, 0, 0, 0,
+        0, sy, 0, 0,
+        0, 0, 1, 0,
+        0, 0, 0, 1
+    };
+    memcpy(proj, m, sizeof(m));
+    glUseProgram(shader_program);
+    glUniformMatrix4fv(proj_loc, 1, GL_FALSE, proj);
+}
+*/

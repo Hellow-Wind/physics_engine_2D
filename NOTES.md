@@ -86,3 +86,15 @@
 - 结果: 橙色旋转方块（angle=0.3）显示出来 → 物理 + 渲染接通
 - 阶段一全齐: vec2 + array + body + renderer
 - 下一步: 阶段二 —— 积分（v += a·dt, x += v·dt）让方块动起来
+
+## 2026-12-20 阶段二第一块：积分（方块动起来了）
+
+- body_integrate: v += F * invMass * dt; ω += τ * invInertia * dt;
+  x += v * dt; θ += ω * dt（欧拉积分四行）
+- 重力: force = (0, -9.8 * mass)
+- dt 用 glfwGetTime() 算真实帧间隔（循环外记 last_time，循环内 dt = now - last_time，
+  上限 0.05 防卡顿炸物理）
+- 方块从上方掉落 → 物理引擎"活了"
+- 临时处理: 掉出屏幕就重置 position（等碰撞检测再改）
+- 投影矩阵 renderer_set_view 已写但暂未启用（下一步启用，世界坐标 ±10）
+- 待办: 启用投影矩阵 → 世界坐标正常范围 → 加地面碰撞检测

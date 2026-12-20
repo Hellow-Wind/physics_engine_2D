@@ -2,6 +2,7 @@
 #ifndef RENDERER_H
 #define RENDERER_H
 
+#include <memory.h>
 #include "../physics/body.h"
 
 //初始化渲染器
@@ -12,5 +13,6 @@ void renderer_shutdown();
 void renderer_begin(void);
 void renderer_draw_body(const RigidBody *b);
 void renderer_end(void);
+//void renderer_set_view(float view_w, float view_h);
 
 #endif
