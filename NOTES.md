@@ -98,3 +98,20 @@
 - 临时处理: 掉出屏幕就重置 position（等碰撞检测再改）
 - 投影矩阵 renderer_set_view 已写但暂未启用（下一步启用，世界坐标 ±10）
 - 待办: 启用投影矩阵 → 世界坐标正常范围 → 加地面碰撞检测
+
+## 2026-12-22 阶段二：AABB 碰撞检测 + 响应（方块落地了）
+
+- 新增 src/physics/collision.h: aabb_overlap(a, b, &normal, &pen)
+  - AABB 相交判断（4 个不等式）
+  - px/py 重叠量 → 取小的为"最小穿透轴"
+  - normal 约定：从 a 指向 b
+- 碰撞响应（在 main.c 循环里、积分后）:
+  - 位置修正: box.position -= normal * penetration（推出重叠）
+  - 速度响应: vn = dot(velocity, normal); if (vn > 0) velocity -= normal * vn（消掉法线分量→停住）
+  - 弹起版: 把 vn 换成 1.5f * vn（恢复系数 e=0.5）
+- 地面 = 静态刚体（type=0, mass=0 → invMass=0，不动）
+- 踩坑: aabb_overlap 里 ground 的 AABB 误用 a->position（应 b->position）→
+  ground AABB 和 box 重叠 → box 被乱推消失。改 4 行修好
+- 结果: box 受重力下落 → 碰地面 → 停住 
+- 阶段二进度: 积分 + AABB 碰撞检测 + 简单响应 
+- 待办: 投影矩阵（世界坐标±10，视觉）；多刚体（DynArray 一堆方块）；OBB 旋转碰撞（可选）
