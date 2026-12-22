@@ -5,19 +5,35 @@
 #include "physics/collision.h"
 #include "render/renderer.h"
 
-int main(){
-    if(!glfwInit()){fprintf(stderr, "glfwInit failed\n");return 1; }
+GLFWwindow *app_init(){
+    if(!glfwInit()){fprintf(stderr, "glfwInit failed\n");return NULL; }
 
     glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
     glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
     glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
 
     GLFWwindow *win = glfwCreateWindow(1024, 1024, "physics engine", NULL, NULL);
-    if(!win){fprintf(stderr, "window creation failed\n");return 1;}
+    if(!win){fprintf(stderr, "window creation failed\n");return NULL;}
     glfwMakeContextCurrent(win);
-    if(!gladLoadGL(glfwGetProcAddress)){fprintf(stderr, "glad load failed\n");return 1;}
+    if(!gladLoadGL(glfwGetProcAddress)){fprintf(stderr, "glad load failed\n");return NULL;}
 
     renderer_init();
+
+    return win;
+}
+
+void app_exit(){
+    renderer_shutdown();
+    glfwTerminate();
+}
+
+
+
+int main(){
+    GLFWwindow *win = app_init();
+    if(!win)return 1;
+
+    
 
     //帧数
     float last_time = (float)glfwGetTime();
@@ -56,19 +72,7 @@ int main(){
         body_integrate(&box,dt);
         
         //碰撞检测
-        Vec2 normal;
-        float pen;
-        if(aabb_overlap(&box,&ground,&normal,&pen)){
-            //位置修正
-            box.position = vec2_sub(box.position,vec2_scale(normal,pen));
-            //速度响应
-            float vn = vec2_dot(box.velocity,normal);
-            if(vn>0){
-                //弹起
-                vn = 1.5f * vn;
-                box.velocity = vec2_sub(box.velocity,vec2_scale(normal,vn));
-            }
-        }
+        collide_static(&box,&ground,0.9f);
         
         //=====渲染=====
         renderer_begin();
@@ -80,8 +84,7 @@ int main(){
         glfwPollEvents();
     }
 
-    renderer_shutdown();
-    glfwTerminate();
+    app_exit();
     return 0;
 }
 

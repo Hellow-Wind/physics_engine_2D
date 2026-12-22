@@ -34,4 +34,24 @@ static inline int aabb_overlap(const RigidBody *a,const RigidBody *b,Vec2 *norma
     return 1;
 }
 
+static inline void bound(RigidBody *box,Vec2 normal,float pen,float restitution){
+    //位置修正
+    box->position = vec2_sub(box->position,vec2_scale(normal,pen));
+    //速度响应：消除法线分量
+    float vn = vec2_dot(box->velocity,normal);
+    if(vn>0){
+        //弹起
+        vn = (1.0f + restitution) * vn;
+        box->velocity = vec2_sub(box->velocity,vec2_scale(normal,vn));
+    }
+}
+
+static inline void collide_static(RigidBody *box,const RigidBody *ground,float restitution){
+    Vec2 normal;
+    float pen;
+    if(aabb_overlap(box,ground,&normal,&pen)){
+        bound(box,normal,pen,restitution);
+    } 
+}
+
 #endif
