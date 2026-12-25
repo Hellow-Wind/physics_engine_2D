@@ -54,7 +54,7 @@ static inline void body_set_inertia(RigidBody *b,float inertia){
 }
 
 static inline void body_integrate(RigidBody *b,float dt){
-    //a = F * invMass → 更新速度
+    //a = F * invMass → 更新速度 v = v。+ a * dt
     b->velocity = vec2_add(b->velocity,vec2_scale(b->force,b->invMass*dt));
     //角：α = τ * invInertia → 更新角速度
     b->angularVelocity += b->torque * b->invInertia * dt;
